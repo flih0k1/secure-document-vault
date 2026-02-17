@@ -1,0 +1,1104 @@
+{
+	"info": {
+		"_postman_id": "a29d7457-faf3-4100-89a2-4bf932ea81a9",
+		"name": "Secure Document Vault - COMPLETE TESTING",
+		"description": "Complete test scenarios for Secure Document Vault Project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47267554",
+		"_collection_link": "https://sujatmikorafli-7360034.postman.co/workspace/Rafli-Sujatmiko's-Workspace~e8213b10-3b87-4703-8892-4285fd5c1c60/collection/47267554-a29d7457-faf3-4100-89a2-4bf932ea81a9?action=share&source=collection_link&creator=47267554"
+	},
+	"item": [
+		{
+			"name": "FASE 1 - SETUP",
+			"item": [
+				{
+					"name": "1.1 Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								""
+							]
+						},
+						"description": "Verify server is running"
+					},
+					"response": []
+				},
+				{
+					"name": "1.2 Generate RSA Keys (2048-bit)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"keySize\": 2048\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/keys/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"keys",
+								"generate"
+							]
+						},
+						"description": "REQUIREMENT #5: Generate RSA key pair"
+					},
+					"response": []
+				},
+				{
+					"name": "1.3 Check Keys Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/keys/check",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"keys",
+								"check"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "1.4 Get Public Key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/keys/public",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"keys",
+								"public"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FASE 2 - SINGLE FILE OPERATIONS",
+			"item": [
+				{
+					"name": "2.1/2.2 Upload Single File (CBC/GCM Mode)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "document",
+									"description": "Select 1 file (PDF, DOCX, JPG, etc.)",
+									"type": "file",
+									"src": "/C:/Users/sujat/Downloads/WhatsApp Image 2025-11-06 at 09.27.31_ad8a9061.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload"
+							]
+						},
+						"description": "Upload 1 file ke vault"
+					},
+					"response": []
+				},
+				{
+					"name": "2.3 List All Files",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/vault/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"list"
+							]
+						},
+						"description": "REQUIREMENT #8: Get metadata listing"
+					},
+					"response": []
+				},
+				{
+					"name": "2.4 Download File by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/vault/download/694652d5479b7b458ae864df",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"download",
+								"694652d5479b7b458ae864df"
+							]
+						},
+						"description": "REQUIREMENT #2: Download and auto-decrypt. Replace FILE_ID_HERE"
+					},
+					"response": []
+				},
+				{
+					"name": "2.5 Verify File Integrity",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/vault/verify/FILE_ID_HERE",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"verify",
+								"FILE_ID_HERE"
+							]
+						},
+						"description": "REQUIREMENT: Validate with hash"
+					},
+					"response": []
+				},
+				{
+					"name": "2.6 Delete File",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/vault/delete/FILE_ID_HERE",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"delete",
+								"FILE_ID_HERE"
+							]
+						},
+						"description": "REQUIREMENT #4: Delete with secure wipe"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FASE 3 - BATCH OPERATIONS",
+			"item": [
+				{
+					"name": "3.1 Upload Batch Small (3 files)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"description": "File 1 from batch_scenarios/small_batch_3/",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"description": "File 2",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"description": "File 3",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								},
+								{
+									"key": "encrypt",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload-batch"
+							]
+						},
+						"description": "BATCH SCENARIO 1: Small batch (3 files)"
+					},
+					"response": []
+				},
+				{
+					"name": "3.2 Upload Batch Medium (5 files)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "GCM",
+									"type": "text"
+								},
+								{
+									"key": "encrypt",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload-batch"
+							]
+						},
+						"description": "BATCH SCENARIO 2: Medium batch (5 files)"
+					},
+					"response": []
+				},
+				{
+					"name": "3.3 Upload Batch Large (10 files)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								},
+								{
+									"key": "encrypt",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload-batch"
+							]
+						},
+						"description": "BATCH SCENARIO 3: Large batch (10+ files)"
+					},
+					"response": []
+				},
+				{
+					"name": "3.4 Download Batch (ZIP)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fileIds\": [\n    \"FILE_ID_1\",\n    \"FILE_ID_2\",\n    \"FILE_ID_3\"\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/download-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"download-batch"
+							]
+						},
+						"description": "REQUIREMENT #3: Download multiple files as ZIP"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FASE 4 - CRYPTO OPERATIONS",
+			"item": [
+				{
+					"name": "4.1 Encrypt Hybrid (Standalone)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/crypto/encrypt-hybrid",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"crypto",
+								"encrypt-hybrid"
+							]
+						},
+						"description": "REQUIREMENT #6: Standalone encryption endpoint"
+					},
+					"response": []
+				},
+				{
+					"name": "4.2 Decrypt Hybrid",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fileId\": \"FILE_ID_HERE\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/crypto/decrypt-hybrid",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"crypto",
+								"decrypt-hybrid"
+							]
+						},
+						"description": "REQUIREMENT #7: Standalone decryption endpoint"
+					},
+					"response": []
+				},
+				{
+					"name": "4.3 Compare Modes (CBC vs GCM)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"description": "Select medium file (~500KB)",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/crypto/compare-modes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"crypto",
+								"compare-modes"
+							]
+						},
+						"description": "OUTPUT D: Generate table for CBC vs GCM analysis"
+					},
+					"response": []
+				},
+				{
+					"name": "4.4 Benchmark Batch Encryption",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/crypto/benchmark-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"crypto",
+								"benchmark-batch"
+							]
+						},
+						"description": "OUTPUT E: Benchmark throughput and RSA overhead"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FASE 5 - DATASET TESTING",
+			"item": [
+				{
+					"name": "5.1 Test Text Files (10 files)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"description": "Select all 10 from text_files/",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								},
+								{
+									"key": "encrypt",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload-batch"
+							]
+						},
+						"description": "Test with 10 small text files"
+					},
+					"response": []
+				},
+				{
+					"name": "5.2 Test PDF Files (4 files)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"description": "Medical_Record",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"description": "Contract",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"description": "Transcript",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"description": "Financial_Report",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "GCM",
+									"type": "text"
+								},
+								{
+									"key": "encrypt",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload-batch"
+							]
+						},
+						"description": "Test with sensitive PDF files"
+					},
+					"response": []
+				},
+				{
+					"name": "5.3 Test Image Files (4 files)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								},
+								{
+									"key": "encrypt",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload-batch"
+							]
+						},
+						"description": "Test with large image files"
+					},
+					"response": []
+				},
+				{
+					"name": "5.4 Test Binary Files (3 files)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"description": "ZIP",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"description": "XLSX",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"description": "PPTX",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "GCM",
+									"type": "text"
+								},
+								{
+									"key": "encrypt",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload-batch"
+							]
+						},
+						"description": "Test binary file compatibility"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FASE 6 - OUTPUT REQUIREMENTS",
+			"item": [
+				{
+					"name": "OUTPUT A: Encryption Proof",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								},
+								{
+									"key": "encrypt",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload"
+							]
+						},
+						"description": "Bukti enkripsi: Response shows encryption metadata"
+					},
+					"response": []
+				},
+				{
+					"name": "OUTPUT A: Decryption Proof",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/vault/download/FILE_ID",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"download",
+								"FILE_ID"
+							]
+						},
+						"description": "Bukti dekripsi: File downloads and opens correctly"
+					},
+					"response": []
+				},
+				{
+					"name": "OUTPUT B: Batch Upload Result",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/upload-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"upload-batch"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "OUTPUT B: Batch Download Result",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fileIds\": [\"ID1\", \"ID2\", \"ID3\"]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/vault/download-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"download-batch"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "OUTPUT C: Metadata Vault",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/vault/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"vault",
+								"list"
+							]
+						},
+						"description": "Shows hash, timestamp, size for all files"
+					},
+					"response": []
+				},
+				{
+					"name": "OUTPUT D: CBC vs GCM Table",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/crypto/compare-modes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"crypto",
+								"compare-modes"
+							]
+						},
+						"description": "Analysis table: CBC vs GCM performance"
+					},
+					"response": []
+				},
+				{
+					"name": "OUTPUT E: Benchmark Throughput",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "mode",
+									"value": "CBC",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/crypto/benchmark-batch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"crypto",
+								"benchmark-batch"
+							]
+						},
+						"description": "Throughput, per-file cost, RSA overhead"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FASE 7 - VERSION",
+			"item": [
+				{
+					"name": "7.1 List All Version",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "7.2 Restore Version",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
